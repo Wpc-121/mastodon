@@ -1,0 +1,20 @@
+- content_for :page_title do
+  = t('.title')
+
+- content_for :heading do
+  .heading-with-lead
+    %h1= t('.title')
+    %p.lead= t('.lead')
+
+%hr.spacer/
+
+- if @enabled
+  = render 'roles'
+  %hr.spacer/
+  = render 'accounts'
+  %hr.spacer/
+  = render 'danger_zone'
+- else
+  .simple_form
+    %p.lead= t('.disabled.description')
+    = link_to t('.disabled.get_started'), admin_email_subscriptions_setup_path, class: 'button'
